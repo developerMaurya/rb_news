@@ -1,0 +1,473 @@
+{
+  "info": {
+    "_postman_id": "jansamvad-master-api-collection-2026",
+    "name": "JanSamvad News Platform - Complete Project API Suite (All Roles & 25 Modules)",
+    "description": "Master Postman REST API Collection for Jan Samvad News Platform covering Public Readers, User Portal, Reporter Console, SubAdmin Editorial Review, Executive Admin Suite, Weather/Panchangam, Media, Special Content, and Security Audit Logs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:7362/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "YOUR_JWT_AUTH_TOKEN_HERE",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Authentication & Security (All Roles)",
+      "item": [
+        {
+          "name": "POST User Registration (Signup)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"reader@jansamvad.com\",\n  \"password\": \"Password@1234\",\n  \"firstName\": \"Rahul\",\n  \"lastName\": \"Sharma\",\n  \"username\": \"rahulsharma\",\n  \"phone\": \"9876543210\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/auth/register", "host": ["{{base_url}}"], "path": ["auth", "register"] }
+          }
+        },
+        {
+          "name": "POST Login (Obtain JWT Token)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"superadmin@jansamvad.com\",\n  \"password\": \"Admin@123456\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/auth/login", "host": ["{{base_url}}"], "path": ["auth", "login"] }
+          }
+        },
+        {
+          "name": "GET Logged-in User Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/auth/me", "host": ["{{base_url}}"], "path": ["auth", "me"] }
+          }
+        },
+        {
+          "name": "POST Refresh JWT Token",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"YOUR_REFRESH_TOKEN_HERE\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/auth/refresh", "host": ["{{base_url}}"], "path": ["auth", "refresh"] }
+          }
+        },
+        {
+          "name": "POST Logout Session",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/auth/logout", "host": ["{{base_url}}"], "path": ["auth", "logout"] }
+          }
+        },
+        {
+          "name": "POST Change Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"Password@1234\",\n  \"newPassword\": \"NewPassword@5678\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/auth/change-password", "host": ["{{base_url}}"], "path": ["auth", "change-password"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Public Reader & Weather APIs (No Auth Required)",
+      "item": [
+        {
+          "name": "POST Unified Public Home Feed Aggregator",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"all\",\n  \"state\": \"all\",\n  \"district\": \"all\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/public/home", "host": ["{{base_url}}"], "path": ["public", "home"] }
+          }
+        },
+        {
+          "name": "GET Public Weather, Air Quality & Panchangam (Query Params)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/public/mausam?city=Varanasi&date=2026-08-25&lat=25.3176&lng=82.9739&currencyBase=USD", "host": ["{{base_url}}"], "path": ["public", "mausam"] }
+          }
+        },
+        {
+          "name": "POST Public Weather Forecast (Body Params)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-08-25\",\n  \"city\": \"Varanasi\",\n  \"lat\": 25.3176,\n  \"lng\": 82.9739,\n  \"currencyBase\": \"USD\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/public/weather", "host": ["{{base_url}}"], "path": ["public", "weather"] }
+          }
+        },
+        {
+          "name": "GET Single News Article Detail by Slug",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/public/news/:slug", "host": ["{{base_url}}"], "path": ["public", "news", ":slug"] }
+          }
+        },
+        {
+          "name": "POST Single News Article Detail by ID or Slug",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"ARTICLE_ID_HERE\",\n  \"slug\": \"article-slug-here\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/public/news-detail", "host": ["{{base_url}}"], "path": ["public", "news-detail"] }
+          }
+        },
+        {
+          "name": "GET Public Categories List",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/public/categories", "host": ["{{base_url}}"], "path": ["public", "categories"] }
+          }
+        },
+        {
+          "name": "GET Public States & Districts List",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/public/states", "host": ["{{base_url}}"], "path": ["public", "states"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. User Portal & Feature Preferences (USER Role)",
+      "item": [
+        {
+          "name": "POST User Dashboard Overview",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/user/dashboard", "host": ["{{base_url}}"], "path": ["user", "dashboard"] }
+          }
+        },
+        {
+          "name": "GET User Profile Info",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/user/profile", "host": ["{{base_url}}"], "path": ["user", "profile"] }
+          }
+        },
+        {
+          "name": "GET Category Preferences List",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/user/categories", "host": ["{{base_url}}"], "path": ["user", "categories"] }
+          }
+        },
+        {
+          "name": "POST Save Selected Category Checkbox Preferences",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"selectedCategories\": [\"politics\", \"sports\", \"entertainment\"]\n}"
+            },
+            "url": { "raw": "{{base_url}}/user/category-preferences", "host": ["{{base_url}}"], "path": ["user", "category-preferences"] }
+          }
+        },
+        {
+          "name": "GET Available Ad-Free Subscription Plans",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/user/plans", "host": ["{{base_url}}"], "path": ["user", "plans"] }
+          }
+        },
+        {
+          "name": "POST Purchase / Activate Subscription Plan",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"planId\": \"PLAN_ID_HERE\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/user/purchase-plan", "host": ["{{base_url}}"], "path": ["user", "purchase-plan"] }
+          }
+        },
+        {
+          "name": "POST Submit Citizen News Request (5 Limit Rule)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"वाराणसी में स्मार्ट सिटी परियोजना के तहत ई-बस संचालन शुरू\",\n  \"category\": \"उत्तर प्रदेश\",\n  \"location\": \"वाराणसी\",\n  \"shortDescription\": \"वाराणसी कैंट से लंका मार्ग पर नई इलेक्ट्रिक बसें चालू।\",\n  \"content\": \"<p>वाराणसी नगर निगम द्वारा 20 नई पर्यावरण-अनुकूल बसों की शुरुआत की गई।</p>\",\n  \"featuredImage\": \"https://picsum.photos/seed/jansamvad-bus/800/600\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/user/news-request", "host": ["{{base_url}}"], "path": ["user", "news-request"] }
+          }
+        },
+        {
+          "name": "GET Submitted News Requests List",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/user/news-requests", "host": ["{{base_url}}"], "path": ["user", "news-requests"] }
+          }
+        },
+        {
+          "name": "POST User Bookmarked News List",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/user/saved-news/list", "host": ["{{base_url}}"], "path": ["user", "saved-news", "list"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Reporter Portal Workflow (REPORTER Role)",
+      "item": [
+        {
+          "name": "GET Reporter Dashboard Overview",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/reporter/dashboard", "host": ["{{base_url}}"], "path": ["reporter", "dashboard"] }
+          }
+        },
+        {
+          "name": "GET Reporter Articles List",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/reporter/news", "host": ["{{base_url}}"], "path": ["reporter", "news"] }
+          }
+        },
+        {
+          "name": "POST Create Draft News Article",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"वाराणसी में नई पर्यटन परियोजना की शुरुआत\",\n  \"content\": \"<p>वाराणसी घाटों के सौंदर्यीकरण हेतु नई योजना स्वीकृत की गई।</p>\",\n  \"shortDescription\": \"घाटों का सौंदर्यीकरण कार्य तेज।\",\n  \"category\": \"CATEGORY_ID_HERE\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/reporter/news", "host": ["{{base_url}}"], "path": ["reporter", "news"] }
+          }
+        },
+        {
+          "name": "POST Submit Article for SubAdmin Review",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/reporter/news/:newsId/submit", "host": ["{{base_url}}"], "path": ["reporter", "news", ":newsId", "submit"] }
+          }
+        },
+        {
+          "name": "GET Reporter Performance Analytics",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/reporter/analytics", "host": ["{{base_url}}"], "path": ["reporter", "analytics"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. SubAdmin Editorial Review Portal (SUBADMIN Role)",
+      "item": [
+        {
+          "name": "GET SubAdmin Review Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/subadmin/dashboard", "host": ["{{base_url}}"], "path": ["subadmin", "dashboard"] }
+          }
+        },
+        {
+          "name": "GET Articles Pending Review Queue",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/subadmin/news", "host": ["{{base_url}}"], "path": ["subadmin", "news"] }
+          }
+        },
+        {
+          "name": "POST Approve Article (Ready for Admin Publish)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/subadmin/news/:newsId/approve", "host": ["{{base_url}}"], "path": ["subadmin", "news", ":newsId", "approve"] }
+          }
+        },
+        {
+          "name": "POST Request Changes From Reporter",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"changesRequested\": \"कृपया शीर्षक एवं तस्वीर का स्रोत सत्यापित करें।\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/subadmin/news/:newsId/request-changes", "host": ["{{base_url}}"], "path": ["subadmin", "news", ":newsId", "request-changes"] }
+          }
+        },
+        {
+          "name": "POST Reject Article",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"संपादकीय नीतियों का उल्लंघन।\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/subadmin/news/:newsId/reject", "host": ["{{base_url}}"], "path": ["subadmin", "news", ":newsId", "reject"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Executive Admin Platform Suite (ADMIN Role)",
+      "item": [
+        {
+          "name": "GET Admin Main Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/admin/dashboard", "host": ["{{base_url}}"], "path": ["admin", "dashboard"] }
+          }
+        },
+        {
+          "name": "GET System Activity & Security Audit Logs",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/admin/activity-logs", "host": ["{{base_url}}"], "path": ["admin", "activity-logs"] }
+          }
+        },
+        {
+          "name": "GET Security Audit Trail Stream",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/admin/audit-logs", "host": ["{{base_url}}"], "path": ["admin", "audit-logs"] }
+          }
+        },
+        {
+          "name": "POST Publish News Live",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/admin/news/:newsId/publish", "host": ["{{base_url}}"], "path": ["admin", "news", ":newsId", "publish"] }
+          }
+        },
+        {
+          "name": "POST Unpublish News",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/admin/news/:newsId/unpublish", "host": ["{{base_url}}"], "path": ["admin", "news", ":newsId", "unpublish"] }
+          }
+        },
+        {
+          "name": "GET Platform Analytics Overview",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/admin/analytics", "host": ["{{base_url}}"], "path": ["admin", "analytics"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Special Content & Media Library (All Staff)",
+      "item": [
+        {
+          "name": "GET Breaking News List",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/breaking-news", "host": ["{{base_url}}"], "path": ["breaking-news"] }
+          }
+        },
+        {
+          "name": "POST Request S3 Media Upload Presigned URL",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"filename\": \"news-photo.jpg\",\n  \"contentType\": \"image/jpeg\",\n  \"folder\": \"news\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/media/upload-url", "host": ["{{base_url}}"], "path": ["media", "upload-url"] }
+          }
+        },
+        {
+          "name": "GET E-Paper Editions List",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/epaper", "host": ["{{base_url}}"], "path": ["epaper"] }
+          }
+        },
+        {
+          "name": "GET Government Schemes List",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/schemes", "host": ["{{base_url}}"], "path": ["schemes"] }
+          }
+        },
+        {
+          "name": "GET Recruitment Jobs List",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/jobs", "host": ["{{base_url}}"], "path": ["jobs"] }
+          }
+        }
+      ]
+    }
+  ]
+}

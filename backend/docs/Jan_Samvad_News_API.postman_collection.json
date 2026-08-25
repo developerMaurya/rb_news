@@ -1,0 +1,188 @@
+{
+  "info": {
+    "name": "Jan Samvad Hindi News Platform REST API",
+    "description": "Production-ready standalone REST API shared by Jan Samvad News Website and Flutter Mobile App.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "accessToken", "value": "" },
+    { "key": "refreshToken", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Authentication",
+      "item": [
+        {
+          "name": "Login Super Admin",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"superadmin@jansamvad.com\",\n  \"password\": \"Admin@123456\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "v1", "auth", "login"] }
+          }
+        },
+        {
+          "name": "Refresh Access Token",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/auth/refresh", "host": ["{{baseUrl}}"], "path": ["api", "v1", "auth", "refresh"] }
+          }
+        },
+        {
+          "name": "Get Authenticated User Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/auth/me", "host": ["{{baseUrl}}"], "path": ["api", "v1", "auth", "me"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Public Platform Config & Health",
+      "item": [
+        {
+          "name": "Get Safe Public Config",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/config/public", "host": ["{{baseUrl}}"], "path": ["api", "v1", "config", "public"] }
+          }
+        },
+        {
+          "name": "Process Liveness Check",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/health", "host": ["{{baseUrl}}"], "path": ["api", "v1", "health"] }
+          }
+        },
+        {
+          "name": "Database Readiness Check",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/health/ready", "host": ["{{baseUrl}}"], "path": ["api", "v1", "health", "ready"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. News & Editorial Workflow",
+      "item": [
+        {
+          "name": "Get Published News List",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/news?page=1&limit=10", "host": ["{{baseUrl}}"], "path": ["api", "v1", "news"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "10" }] }
+          }
+        },
+        {
+          "name": "Get News Article by Slug",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/news/slug/sample-news-slug", "host": ["{{baseUrl}}"], "path": ["api", "v1", "news", "slug", "sample-news-slug"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Discovery, Homepage & Search",
+      "item": [
+        {
+          "name": "Get Aggregated Homepage Sections",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/home", "host": ["{{baseUrl}}"], "path": ["api", "v1", "home"] }
+          }
+        },
+        {
+          "name": "Global Multi-Collection Search",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/search?q=news&page=1&limit=10", "host": ["{{baseUrl}}"], "path": ["api", "v1", "search"], "query": [{ "key": "q", "value": "news" }] }
+          }
+        },
+        {
+          "name": "Get Trending Searches",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/trending/searches", "host": ["{{baseUrl}}"], "path": ["api", "v1", "trending", "searches"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Media & Cloudflare Direct Uploads",
+      "item": [
+        {
+          "name": "Request Image Upload Authorization URL",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"filename\": \"sample-header.jpg\",\n  \"mimeType\": \"image/jpeg\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/media/images/upload-url", "host": ["{{baseUrl}}"], "path": ["api", "v1", "media", "images", "upload-url"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Notifications & FCM Devices",
+      "item": [
+        {
+          "name": "Register FCM Device Token",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"fcm_sample_token_xyz\",\n  \"platform\": \"ANDROID\",\n  \"deviceId\": \"android_device_1\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/notifications/devices", "host": ["{{baseUrl}}"], "path": ["api", "v1", "notifications", "devices"] }
+          }
+        },
+        {
+          "name": "Get Unread Notification Count",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/v1/notifications/unread-count", "host": ["{{baseUrl}}"], "path": ["api", "v1", "notifications", "unread-count"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Ads & Analytics",
+      "item": [
+        {
+          "name": "Serve Public Ads for Placement",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/ads/serve?placement=ARTICLE_TOP&platform=WEB", "host": ["{{baseUrl}}"], "path": ["api", "v1", "ads", "serve"], "query": [{ "key": "placement", "value": "ARTICLE_TOP" }, { "key": "platform", "value": "WEB" }] }
+          }
+        },
+        {
+          "name": "Record Public Engagement Event",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventType\": \"VIEW\",\n  \"resourceType\": \"News\",\n  \"resourceId\": \"sample_news_id\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/analytics/events", "host": ["{{baseUrl}}"], "path": ["api", "v1", "analytics", "events"] }
+          }
+        }
+      ]
+    }
+  ]
+}
